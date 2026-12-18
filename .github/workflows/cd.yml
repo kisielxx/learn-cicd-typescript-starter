@@ -1,10 +1,16 @@
-name: Deploy
+name: Deployment
+
 on:
   push:
     branches: [main]
 
   jobs: 
-    deploy: 
+    deploy:
+      name: Deploy
+      runs-on: ubuntu-latest
+      timeout-minutes: 30
+
+      steps:
     - name: Checkout code
       uses: actions/checkout@v6
 
@@ -18,10 +24,3 @@ on:
 
     - name: Build App
       run: npm run build
-
-
-
-
-
-
-
